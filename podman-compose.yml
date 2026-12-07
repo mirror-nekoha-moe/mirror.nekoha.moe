@@ -178,6 +178,93 @@ services:
             timeout: 5s
             retries: 5
 
+    prometheus:
+        image: docker.io/prom/prometheus:v3.16.0
+        container_name: prometheus
+        restart: always
+        network_mode: host
+        volumes:
+            - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+            - prometheus_data:/prometheus
+        command:
+            - '--config.file=/etc/prometheus/prometheus.yml'
+            - '--storage.tsdb.path=/prometheus'
+            - '--storage.tsdb.retention.time=30d'
+            - '--web.listen-address=127.0.0.1:9090'
+
+    grafana:
+        image: docker.io/grafana/grafana-oss:13.0.2
+        container_name: grafana
+        restart: always
+        network_mode: host
+        env_file:
+            - ./monitoring/.env
+        volumes:
+            - grafana_data:/var/lib/grafana
+            - ./monitoring/grafana.ini:/etc/grafana/grafana.ini:ro
+            - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+            - ./monitoring/dashboards:/etc/grafana/dashboards:ro
+
+    node-exporter:
+        image: docker.io/prom/node-exporter:v1.13.1
+        container_name: node-exporter
+        restart: always
+        network_mode: host
+        pid: host
+        user: root
+        volumes:
+            - /proc:/host/proc:ro
+            - /sys:/host/sys:ro
+            - /:/host/rootfs:ro,rslave
+        command:
+            - '--path.procfs=/host/proc'
+            - '--path.sysfs=/host/sys'
+            - '--path.rootfs=/host/rootfs'
+            - '--web.listen-address=127.0.0.1:9100'
+            - '--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/containers/.+)($|/)'
+            - '--collector.filesystem.fs-types-exclude=^(tmpfs|devtmpfs|devfs|iso9660|overlay|aufs|squashfs|fuse\.lxcfs)$'
+
+    podman-exporter:
+        image: quay.io/navidys/prometheus-podman-exporter:v1.21.2
+        container_name: podman-exporter
+        restart: always
+        network_mode: host
+        user: root
+        environment:
+            - CONTAINER_HOST=unix:///run/podman/podman.sock
+        volumes:
+            - /run/user/${UID:-1000}/podman/podman.sock:/run/podman/podman.sock:ro
+        command:
+            - '--web.listen-address=127.0.0.1:9882'
+            - '--collector.enhance-metrics'
+        security_opt:
+            - label=disable
+
+    apache-exporter:
+        image: docker.io/lusotycoon/apache-exporter:v1.1.3
+        container_name: apache-exporter
+        restart: always
+        network_mode: host
+        command:
+            - '--scrape_uri=http://127.0.0.1:8081/server-status?auto'
+            - '--web.listen-address=127.0.0.1:9117'
+
+    # status codes and response times from the apache metrics log
+    mtail:
+        image: ghcr.io/google/mtail:3.0.8
+        container_name: mtail
+        restart: always
+        network_mode: host
+        user: '0'
+        volumes:
+            - ./monitoring/mtail:/etc/mtail:ro
+            - /var/log/apache2-metrics:/logs:ro
+        command:
+            - '-progs=/etc/mtail'
+            - '-logs=/logs/*.log'
+            - '-address=127.0.0.1'
+            - '-port=3903'
+
     qbittorrent:
         container_name: qbittorrent
         image: ghcr.io/hotio/qbittorrent
@@ -206,3 +293,5 @@ volumes:
     portainer_data:
         external: true
     valkey_data:
+    prometheus_data:
+    grafana_data:
