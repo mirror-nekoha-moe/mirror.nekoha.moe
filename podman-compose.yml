@@ -132,6 +132,20 @@ services:
             - mirror-network
             - nocodb-network
 
+    mirror-backup:
+        image: docker.io/library/postgres:16-alpine
+        container_name: mirror-backup
+        restart: always
+        init: true
+        entrypoint: ["bash", "/backup.sh"]
+        env_file:
+            - ./mirror-database/.env
+        volumes:
+            - ./mirror-database/backup.sh:/backup.sh:ro
+            - ./mirror-storage/backup:/backup:Z
+        networks:
+            - mirror-network
+
     # Portainer
     portainer:
         image: docker.io/portainer/portainer-ce:latest
