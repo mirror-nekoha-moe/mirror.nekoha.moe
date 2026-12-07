@@ -75,6 +75,7 @@ services:
             - ./mirror-storage/storage:/app/storage:Z
             - ./mirror-storage/audio-cache:/app/audio-cache:Z
             - ./mirror-storage/archive:/app/archive:Z
+            - ./logs:/app/logs:Z
         networks:
             - mirror-network
         extra_hosts:
