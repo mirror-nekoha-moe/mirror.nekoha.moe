@@ -6,7 +6,7 @@ histogram vhost_http_request_duration_seconds by vhost, route buckets 0.005, 0.0
 # ttfb is - when nothing got proxied
 /^(?P<vhost>\S+) (?P<status>\d{3}) (?P<ttfb>[\d.]+|-) (?P<bytes>\d+) (?P<path>.*)$/ {
     # whitelist so random paths dont create new series
-    $path =~ /^\/api\/(?P<api>archive|beatmapset|beatmap|download-stats|download|osu|oszFull|osz|request|search|stats|data-served|api-call-stats|api-requests-per-second|api-request-stats|ws|event|media)(\/|$)/ {
+    $path =~ /^\/api\/(?P<api>archive|beatmapset|beatmap|download-stats|download|osu|oszFull|osz|request|search|stats|data-served|api-call-stats|api-requests-per-second|api-request-stats|ws|event|media|scores)(\/|$)/ {
         vhost_http_requests_total[$vhost][$status][$api]++
         vhost_http_sent_bytes_total[$vhost][$api] += $bytes
         $ttfb =~ /^[\d.]+$/ {
