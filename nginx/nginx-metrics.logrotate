@@ -1,0 +1,8 @@
+# copy to /etc/logrotate.d/nginx-metrics
+/var/log/nginx-metrics/*.log {
+    daily
+    rotate 1
+    missingok
+    notifempty
+    copytruncate
+}
