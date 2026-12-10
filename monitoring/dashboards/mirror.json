@@ -3718,6 +3718,118 @@
         },
         {
             "type": "row",
+            "title": "Scores",
+            "id": 95,
+            "collapsed": false,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 200
+            },
+            "panels": []
+        },
+        {
+            "type": "stat",
+            "title": "Scores",
+            "id": 96,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "round(sum(increase(mirror_scores_total[$__range])))",
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 6,
+                "x": 0,
+                "y": 201
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "short"
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "none",
+                "textMode": "value"
+            },
+            "interval": "2m"
+        },
+        {
+            "type": "timeseries",
+            "title": "Scores by mode",
+            "id": 97,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "round(sum by (mode) (increase(mirror_scores_total[$__interval])))",
+                    "legendFormat": "{{mode}}",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 18,
+                "x": 6,
+                "y": 201
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "short",
+                    "custom": {
+                        "fillOpacity": 10,
+                        "lineWidth": 1,
+                        "showPoints": "never",
+                        "stacking": {
+                            "mode": "normal"
+                        }
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
+            },
+            "interval": "2m"
+        },
+        {
+            "type": "row",
             "title": "Apache",
             "id": 94,
             "collapsed": true,
@@ -3725,7 +3837,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 200
+                "y": 209
             },
             "panels": [
                 {
@@ -3752,7 +3864,7 @@
                         "h": 4,
                         "w": 6,
                         "x": 0,
-                        "y": 201
+                        "y": 210
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -3797,7 +3909,7 @@
                         "h": 4,
                         "w": 6,
                         "x": 6,
-                        "y": 201
+                        "y": 210
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -3842,7 +3954,7 @@
                         "h": 4,
                         "w": 6,
                         "x": 12,
-                        "y": 201
+                        "y": 210
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -3887,7 +3999,7 @@
                         "h": 4,
                         "w": 6,
                         "x": 18,
-                        "y": 201
+                        "y": 210
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -3932,7 +4044,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 0,
-                        "y": 205
+                        "y": 214
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -3995,7 +4107,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 12,
-                        "y": 205
+                        "y": 214
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4064,7 +4176,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 0,
-                        "y": 213
+                        "y": 222
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4113,7 +4225,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 12,
-                        "y": 213
+                        "y": 222
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4162,7 +4274,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 0,
-                        "y": 221
+                        "y": 230
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4215,7 +4327,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 12,
-                        "y": 221
+                        "y": 230
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4268,7 +4380,7 @@
                         "h": 8,
                         "w": 24,
                         "x": 0,
-                        "y": 229
+                        "y": 238
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4338,7 +4450,7 @@
                         "h": 8,
                         "w": 8,
                         "x": 0,
-                        "y": 237
+                        "y": 246
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4388,7 +4500,7 @@
                         "h": 8,
                         "w": 8,
                         "x": 8,
-                        "y": 237
+                        "y": 246
                     },
                     "fieldConfig": {
                         "defaults": {
@@ -4437,7 +4549,7 @@
                         "h": 8,
                         "w": 8,
                         "x": 16,
-                        "y": 237
+                        "y": 246
                     },
                     "fieldConfig": {
                         "defaults": {
