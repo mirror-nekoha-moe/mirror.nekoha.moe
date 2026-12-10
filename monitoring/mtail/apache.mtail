@@ -2,22 +2,29 @@ counter apache_http_requests_total by vhost, status, route
 counter apache_http_sent_bytes_total by vhost, route
 histogram apache_http_request_duration_seconds by vhost, route buckets 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30
 
-# LogFormat "%v %>s %D %O %U" metrics
-/^(?P<vhost>\S+) (?P<status>\d{3}) (?P<duration>\d+) (?P<bytes>\d+) (?P<path>.*)$/ {
+# LogFormat "%v %>s %^FB %O %U" metrics
+# ttfb is - when no header got sent
+/^(?P<vhost>\S+) (?P<status>\d{3}) (?P<ttfb>\d+|-) (?P<bytes>\d+) (?P<path>.*)$/ {
     # whitelist so random paths dont create new series
     $path =~ /^\/api\/(?P<api>archive|beatmapset|beatmap|download-stats|download|osu|oszFull|osz|request|search|stats|data-served|api-call-stats|api-requests-per-second|api-request-stats|ws|event)(\/|$)/ {
         apache_http_requests_total[$vhost][$status][$api]++
         apache_http_sent_bytes_total[$vhost][$api] += $bytes
-        apache_http_request_duration_seconds[$vhost][$api] = $duration / 1000000.0
+        $ttfb =~ /^\d+$/ {
+            apache_http_request_duration_seconds[$vhost][$api] = strtol($ttfb, 10) / 1000000.0
+        }
     } else {
         $path =~ /^\/api\// {
             apache_http_requests_total[$vhost][$status]["api other"]++
             apache_http_sent_bytes_total[$vhost]["api other"] += $bytes
-            apache_http_request_duration_seconds[$vhost]["api other"] = $duration / 1000000.0
+            $ttfb =~ /^\d+$/ {
+                apache_http_request_duration_seconds[$vhost]["api other"] = strtol($ttfb, 10) / 1000000.0
+            }
         } else {
             apache_http_requests_total[$vhost][$status]["website"]++
             apache_http_sent_bytes_total[$vhost]["website"] += $bytes
-            apache_http_request_duration_seconds[$vhost]["website"] = $duration / 1000000.0
+            $ttfb =~ /^\d+$/ {
+                apache_http_request_duration_seconds[$vhost]["website"] = strtol($ttfb, 10) / 1000000.0
+            }
         }
     }
 }

@@ -95,7 +95,6 @@ if [ "$WRITE_ENVS" = true ]; then
     MIRROR_LOG_STATUS=$(ask "Status webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_STATUS)")
     MIRROR_LOG_DOWNLOAD=$(ask "Download webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_DOWNLOAD)")
     MIRROR_LOG_UPLOAD=$(ask "Upload webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_UPLOAD)")
-    DISCORD_REQUEST_WEBHOOK_URL=$(ask "Request webhook" "$(env_value $SERVER_ENV DISCORD_REQUEST_WEBHOOK_URL)")
 
     echo ""
     echo -e "${BLUE}Grafana${NC}"
@@ -142,7 +141,6 @@ if [ "$WRITE_ENVS" = true ]; then
     echo "Status webhook: $MIRROR_LOG_STATUS"
     echo "Download webhook: $MIRROR_LOG_DOWNLOAD"
     echo "Upload webhook: $MIRROR_LOG_UPLOAD"
-    echo "Request webhook: $DISCORD_REQUEST_WEBHOOK_URL"
     echo "Grafana admin: $GF_ADMIN_USER / $GF_ADMIN_PASSWORD"
     echo "Grafana Postgres user: $GRAFANA_PG_USER / $GRAFANA_PG_PASSWORD"
     echo "qBittorrent: $QBIT_USERNAME / $QBIT_PASSWORD on port $QBIT_PORT"

@@ -1726,6 +1726,138 @@
             }
         },
         {
+            "type": "stat",
+            "title": "Stopped containers",
+            "id": 53,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "count(podman_container_state{pod_name=\"pod_mirrornekohamoe\"} != 2) or vector(0)",
+                    "legendFormat": "stopped",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 6,
+                "x": 0,
+                "y": 84
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 1
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "value",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "state-timeline",
+            "title": "Container state",
+            "id": 54,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "max by (name) (podman_container_state{pod_name=\"pod_mirrornekohamoe\"} == bool 2)",
+                    "legendFormat": "{{name}}",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 18,
+                "x": 6,
+                "y": 84
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "min": 0,
+                    "max": 1,
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "#ff0000",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "mappings": [
+                        {
+                            "type": "value",
+                            "options": {
+                                "0": {
+                                    "text": "down"
+                                },
+                                "1": {
+                                    "text": "up"
+                                }
+                            }
+                        }
+                    ],
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "custom": {
+                        "fillOpacity": 80,
+                        "lineWidth": 0
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "showValue": "never",
+                "mergeValues": true,
+                "rowHeight": 0.8,
+                "legend": {
+                    "showLegend": false
+                }
+            }
+        },
+        {
             "type": "row",
             "title": "Apache",
             "id": 38,
@@ -1734,7 +1866,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 84
+                "y": 92
             },
             "panels": []
         },
@@ -1762,7 +1894,7 @@
                 "h": 4,
                 "w": 6,
                 "x": 0,
-                "y": 85
+                "y": 93
             },
             "fieldConfig": {
                 "defaults": {
@@ -1807,7 +1939,7 @@
                 "h": 4,
                 "w": 6,
                 "x": 6,
-                "y": 85
+                "y": 93
             },
             "fieldConfig": {
                 "defaults": {
@@ -1852,7 +1984,7 @@
                 "h": 4,
                 "w": 6,
                 "x": 12,
-                "y": 85
+                "y": 93
             },
             "fieldConfig": {
                 "defaults": {
@@ -1897,7 +2029,7 @@
                 "h": 4,
                 "w": 6,
                 "x": 18,
-                "y": 85
+                "y": 93
             },
             "fieldConfig": {
                 "defaults": {
@@ -1942,7 +2074,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 0,
-                "y": 89
+                "y": 97
             },
             "fieldConfig": {
                 "defaults": {
@@ -2004,7 +2136,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 12,
-                "y": 89
+                "y": 97
             },
             "fieldConfig": {
                 "defaults": {
@@ -2073,7 +2205,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 0,
-                "y": 97
+                "y": 105
             },
             "fieldConfig": {
                 "defaults": {
@@ -2122,7 +2254,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 12,
-                "y": 97
+                "y": 105
             },
             "fieldConfig": {
                 "defaults": {
@@ -2171,7 +2303,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 0,
-                "y": 105
+                "y": 113
             },
             "fieldConfig": {
                 "defaults": {
@@ -2223,7 +2355,7 @@
                 "h": 8,
                 "w": 12,
                 "x": 12,
-                "y": 105
+                "y": 113
             },
             "fieldConfig": {
                 "defaults": {
@@ -2252,7 +2384,7 @@
             }
         },
         {
-            "type": "table",
+            "type": "barchart",
             "title": "Status codes by route",
             "id": 49,
             "datasource": {
@@ -2276,20 +2408,31 @@
                 "h": 8,
                 "w": 24,
                 "x": 0,
-                "y": 113
+                "y": 121
             },
             "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                    "custom": {
+                        "fillOpacity": 80,
+                        "lineWidth": 1
+                    }
+                },
                 "overrides": []
             },
             "options": {
-                "showHeader": true,
-                "sortBy": [
-                    {
-                        "displayName": "route\\status",
-                        "desc": false
-                    }
-                ]
+                "xField": "route",
+                "orientation": "horizontal",
+                "stacking": "normal",
+                "showValue": "never",
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
             },
             "transformations": [
                 {
@@ -2299,6 +2442,14 @@
                         "columnField": "status",
                         "valueField": "Value",
                         "emptyValue": "zero"
+                    }
+                },
+                {
+                    "id": "organize",
+                    "options": {
+                        "renameByName": {
+                            "route\\status": "route"
+                        }
                     }
                 }
             ]
@@ -2327,7 +2478,7 @@
                 "h": 8,
                 "w": 8,
                 "x": 0,
-                "y": 121
+                "y": 129
             },
             "fieldConfig": {
                 "defaults": {
@@ -2376,7 +2527,7 @@
                 "h": 8,
                 "w": 8,
                 "x": 8,
-                "y": 121
+                "y": 129
             },
             "fieldConfig": {
                 "defaults": {
@@ -2425,7 +2576,7 @@
                 "h": 8,
                 "w": 8,
                 "x": 16,
-                "y": 121
+                "y": 129
             },
             "fieldConfig": {
                 "defaults": {
@@ -2449,6 +2600,1145 @@
                 "tooltip": {
                     "mode": "multi",
                     "sort": "desc"
+                }
+            }
+        },
+        {
+            "type": "row",
+            "title": "Fetcher",
+            "id": 55,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 137
+            },
+            "collapsed": false,
+            "panels": []
+        },
+        {
+            "type": "stat",
+            "title": "Backfill",
+            "id": 56,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "clamp_max(mirror_scan_cursor / (mirror_backfill_target - 1) * 100, 100)",
+                    "legendFormat": "backfill",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 0,
+                "y": 138
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "percent"
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Refresh pass",
+            "id": 57,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_refresh_cursor / mirror_last_beatmapset_id * 100",
+                    "legendFormat": "refresh",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 6,
+                "y": 138
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "percent"
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Event feed updates (1h)",
+            "id": 58,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "changes(mirror_last_event_id[1h])",
+                    "legendFormat": "events",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 12,
+                "y": 138
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "value",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Global feed updates (1h)",
+            "id": 59,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "changes(mirror_last_global_event_id[1h])",
+                    "legendFormat": "global events",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 18,
+                "y": 138
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "value",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "timeseries",
+            "title": "Refresh pass position",
+            "id": 60,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_refresh_cursor",
+                    "legendFormat": "refresh cursor",
+                    "range": true,
+                    "refId": "A"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_last_beatmapset_id",
+                    "legendFormat": "newest beatmapset",
+                    "range": true,
+                    "refId": "B"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 142
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "fillOpacity": 10,
+                        "lineWidth": 1,
+                        "showPoints": "never"
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
+            }
+        },
+        {
+            "type": "timeseries",
+            "title": "Feed updates per hour",
+            "id": 61,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "changes(mirror_last_event_id[1h])",
+                    "legendFormat": "events",
+                    "range": true,
+                    "refId": "A"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "changes(mirror_last_global_event_id[1h])",
+                    "legendFormat": "global events",
+                    "range": true,
+                    "refId": "B"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 142
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "fillOpacity": 10,
+                        "lineWidth": 1,
+                        "showPoints": "never"
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
+            }
+        },
+        {
+            "type": "row",
+            "title": "Beatmaps",
+            "id": 62,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 150
+            },
+            "collapsed": false,
+            "panels": []
+        },
+        {
+            "type": "bargauge",
+            "title": "Downloaded per status",
+            "id": 63,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_ranked_count - mirror_missing_beatmapsets_ranked) / mirror_ranked_count * 100",
+                    "legendFormat": "ranked",
+                    "range": true,
+                    "refId": "A"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_approved_count - mirror_missing_beatmapsets_approved) / mirror_approved_count * 100",
+                    "legendFormat": "approved",
+                    "range": true,
+                    "refId": "B"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_loved_count - mirror_missing_beatmapsets_loved) / mirror_loved_count * 100",
+                    "legendFormat": "loved",
+                    "range": true,
+                    "refId": "C"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_qualified_count - mirror_missing_beatmapsets_qualified) / mirror_qualified_count * 100",
+                    "legendFormat": "qualified",
+                    "range": true,
+                    "refId": "D"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_pending_count - mirror_missing_beatmapsets_pending) / mirror_pending_count * 100",
+                    "legendFormat": "pending",
+                    "range": true,
+                    "refId": "E"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_wip_count - mirror_missing_beatmapsets_wip) / mirror_wip_count * 100",
+                    "legendFormat": "wip",
+                    "range": true,
+                    "refId": "F"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "(mirror_graveyard_count - mirror_missing_beatmapsets_graveyard) / mirror_graveyard_count * 100",
+                    "legendFormat": "graveyard",
+                    "range": true,
+                    "refId": "G"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 151
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "percent",
+                    "min": 0,
+                    "max": 100
+                },
+                "overrides": []
+            },
+            "options": {
+                "orientation": "horizontal",
+                "displayMode": "basic",
+                "showUnfilled": true,
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                }
+            }
+        },
+        {
+            "type": "bargauge",
+            "title": "Storage per status",
+            "id": 64,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_ranked",
+                    "legendFormat": "ranked",
+                    "range": true,
+                    "refId": "A"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_approved",
+                    "legendFormat": "approved",
+                    "range": true,
+                    "refId": "B"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_loved",
+                    "legendFormat": "loved",
+                    "range": true,
+                    "refId": "C"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_qualified",
+                    "legendFormat": "qualified",
+                    "range": true,
+                    "refId": "D"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_pending",
+                    "legendFormat": "pending",
+                    "range": true,
+                    "refId": "E"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_wip",
+                    "legendFormat": "wip",
+                    "range": true,
+                    "refId": "F"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "mirror_size_graveyard",
+                    "legendFormat": "graveyard",
+                    "range": true,
+                    "refId": "G"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 151
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "bytes"
+                },
+                "overrides": []
+            },
+            "options": {
+                "orientation": "horizontal",
+                "displayMode": "basic",
+                "showUnfilled": true,
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                }
+            }
+        },
+        {
+            "type": "bargauge",
+            "title": "Beatmaps per mode",
+            "id": 65,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sum({__name__=~\"mirror_osu_bm_[a-z]+_count\"})",
+                    "legendFormat": "osu",
+                    "range": true,
+                    "refId": "A"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sum({__name__=~\"mirror_taiko_bm_[a-z]+_count\"})",
+                    "legendFormat": "taiko",
+                    "range": true,
+                    "refId": "B"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sum({__name__=~\"mirror_fruits_bm_[a-z]+_count\"})",
+                    "legendFormat": "catch",
+                    "range": true,
+                    "refId": "C"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sum({__name__=~\"mirror_mania_bm_[a-z]+_count\"})",
+                    "legendFormat": "mania",
+                    "range": true,
+                    "refId": "D"
+                }
+            ],
+            "gridPos": {
+                "h": 7,
+                "w": 24,
+                "x": 0,
+                "y": 159
+            },
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "options": {
+                "orientation": "horizontal",
+                "displayMode": "basic",
+                "showUnfilled": true,
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                }
+            }
+        },
+        {
+            "type": "row",
+            "title": "Tasks",
+            "id": 66,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 166
+            },
+            "collapsed": false,
+            "panels": []
+        },
+        {
+            "type": "stat",
+            "title": "Pending tasks",
+            "id": 67,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT count(*) FROM task_queue WHERE status = 'pending'",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 0,
+                "y": 167
+            },
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Running tasks",
+            "id": 68,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT count(*) FROM task_queue WHERE status = 'running'",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 8,
+                "y": 167
+            },
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Failed tasks (7d)",
+            "id": 69,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT count(*) FROM task_queue\nWHERE status = 'failed' AND created_at > now() - interval '7 days'",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 16,
+                "y": 167
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 1
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "value",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "timeseries",
+            "title": "Tasks per day",
+            "id": 71,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT date_trunc('day', created_at) AS time, status, count(*)\nFROM task_queue\nWHERE $__timeFilter(created_at) AND status IN ('done', 'failed')\nGROUP BY 1, 2\nORDER BY 1",
+                    "format": "time_series",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 16,
+                "x": 0,
+                "y": 171
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "drawStyle": "bars",
+                        "fillOpacity": 80,
+                        "lineWidth": 1,
+                        "showPoints": "never",
+                        "stacking": {
+                            "mode": "normal"
+                        }
+                    }
+                },
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
+            },
+            "timeFrom": "30d",
+            "interval": "1d"
+        },
+        {
+            "type": "bargauge",
+            "title": "Average task run time",
+            "id": 72,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT task, avg(extract(epoch FROM finished_at - started_at)) AS average\nFROM task_queue\nWHERE status = 'done'\nGROUP BY task\nORDER BY 2 DESC",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 16,
+                "y": 171
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "s"
+                },
+                "overrides": []
+            },
+            "options": {
+                "orientation": "horizontal",
+                "displayMode": "basic",
+                "showUnfilled": true,
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "/^average$/",
+                    "values": true
+                }
+            }
+        },
+        {
+            "type": "timeseries",
+            "title": "Archive size per month",
+            "id": 74,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT archive_date::timestamptz AS time, mode, size_gb\nFROM archive\nORDER BY 1",
+                    "format": "time_series",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 179
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "drawStyle": "bars",
+                        "fillOpacity": 80,
+                        "lineWidth": 1,
+                        "showPoints": "never",
+                        "stacking": {
+                            "mode": "normal"
+                        }
+                    },
+                    "unit": "decgbytes"
+                },
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
+                }
+            },
+            "timeFrom": "20y"
+        },
+        {
+            "type": "row",
+            "title": "Database",
+            "id": 75,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 187
+            },
+            "collapsed": false,
+            "panels": []
+        },
+        {
+            "type": "stat",
+            "title": "Database size",
+            "id": 76,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT pg_database_size(current_database())",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 0,
+                "y": 188
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "bytes"
+                },
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Connections",
+            "id": 77,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT count(*) FROM pg_stat_activity WHERE datname IS NOT NULL",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 8,
+                "y": 188
+            },
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Tables",
+            "id": 78,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT count(*) FROM pg_stat_user_tables",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 4,
+                "w": 8,
+                "x": 16,
+                "y": 188
+            },
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "options": {
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "colorMode": "none",
+                "graphMode": "area",
+                "textMode": "value"
+            }
+        },
+        {
+            "type": "bargauge",
+            "title": "Table sizes",
+            "id": 79,
+            "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "postgres"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "grafana-postgresql-datasource",
+                        "uid": "postgres"
+                    },
+                    "rawSql": "SELECT relname AS table, pg_total_relation_size(relid) AS size\nFROM pg_stat_user_tables\nORDER BY 2 DESC",
+                    "format": "table",
+                    "editorMode": "code",
+                    "rawQuery": true,
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 192
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "bytes"
+                },
+                "overrides": []
+            },
+            "options": {
+                "orientation": "horizontal",
+                "displayMode": "basic",
+                "showUnfilled": true,
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "/^size$/",
+                    "values": true
                 }
             }
         }
