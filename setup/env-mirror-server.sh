@@ -23,6 +23,7 @@ ARCHIVE_DIR=/app/archive
 MEDIA_DIR=/app/media-cache
 LOG_DIR=/app/logs
 STREAM_CHUNK_SIZE_KB=4096
+PREVIEW_SECONDS=30
 COOKIE_FILE=cookies/cookies_header.txt
 PORT=30727
 METRICS_PORT=30728
