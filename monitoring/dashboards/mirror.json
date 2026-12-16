@@ -619,17 +619,6 @@
                         "type": "grafana-postgresql-datasource",
                         "uid": "postgres"
                     },
-                    "rawSql": "SELECT minute AS time, calls AS v1\nFROM api_calls_v1\nWHERE $__timeFilter(minute)\nORDER BY 1",
-                    "format": "time_series",
-                    "editorMode": "code",
-                    "rawQuery": true,
-                    "refId": "A"
-                },
-                {
-                    "datasource": {
-                        "type": "grafana-postgresql-datasource",
-                        "uid": "postgres"
-                    },
                     "rawSql": "SELECT minute AS time, calls AS v2\nFROM api_calls_v2\nWHERE $__timeFilter(minute)\nORDER BY 1",
                     "format": "time_series",
                     "editorMode": "code",

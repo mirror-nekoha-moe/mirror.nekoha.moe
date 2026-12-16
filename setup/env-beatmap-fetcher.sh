@@ -1,6 +1,4 @@
 cat > beatmap-fetcher/src/.env.production << EOF
-OSU_API_V1_KEY=$OSU_API_V1_KEY
-
 OSU_API_CLIENT_ID=$OSU_API_CLIENT_ID
 OSU_API_CLIENT_SECRET=$OSU_API_CLIENT_SECRET
 
@@ -15,7 +13,6 @@ PG_CONN_TIMEOUT=30000
 TABLE_BEATMAPSET=beatmapset_metadata
 TABLE_BEATMAP=beatmap_metadata
 TABLE_STATS=global_stats
-TABLE_API_CALLS_V1=api_calls_v1
 TABLE_API_CALLS_V2=api_calls_v2
 TABLE_ARCHIVE=archive
 

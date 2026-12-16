@@ -69,7 +69,6 @@ if [ "$WRITE_ENVS" = true ]; then
 
     echo ""
     echo -e "${BLUE}osu! API${NC}"
-    OSU_API_V1_KEY=$(ask_required "API v1 key" "$(env_value $FETCHER_ENV OSU_API_V1_KEY)")
     OSU_API_CLIENT_ID=$(ask_required "API v2 client id" "$(env_value $SERVER_ENV OSU_API_CLIENT_ID)")
     OSU_API_CLIENT_SECRET=$(ask_required "API v2 client secret" "$(env_value $SERVER_ENV OSU_API_CLIENT_SECRET)")
 
@@ -130,7 +129,6 @@ echo ""
 
 if [ "$WRITE_ENVS" = true ]; then
     echo "Domain: $DOMAIN"
-    echo "osu! API v1 key: $OSU_API_V1_KEY"
     echo "osu! API v2 client: $OSU_API_CLIENT_ID"
     echo "osu! API v2 secret: $OSU_API_CLIENT_SECRET"
     echo "Postgres: $PG_USERNAME / $PG_PASSWORD @ $PG_DATABASE"
