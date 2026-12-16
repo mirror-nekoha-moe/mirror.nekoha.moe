@@ -163,7 +163,7 @@ fi
 echo "- create the storage, log and data folders"
 echo "- enable user lingering for $USER"
 echo "- enable the podman socket and podman-restart service"
-echo "- create the mirror-network network and osu-cookies, portainer_data volumes"
+echo "- create the mirror-network network and osu-cookies volume"
 echo "- build and start all services with podman-compose"
 if [ "$WRITE_ENVS" = true ]; then
     echo "- create the read only Grafana user in Postgres"

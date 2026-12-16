@@ -100,20 +100,6 @@ services:
         networks:
             - mirror-network
 
-    # Portainer
-    portainer:
-        image: docker.io/portainer/portainer-ce:latest
-        container_name: portainer
-        restart: always
-        ports:
-            - "9443:9443"
-            - "9000:9000"
-        volumes:
-            - /run/user/${UID:-1000}/podman/podman.sock:/var/run/docker.sock:ro
-            - portainer_data:/data
-        networks:
-            - mirror-network
-
     # valkey
     valkey:
         image: docker.io/valkey/valkey:9.0
@@ -250,8 +236,6 @@ networks:
 
 volumes:
     osu-cookies:
-        external: true
-    portainer_data:
         external: true
     valkey_data:
     prometheus_data:

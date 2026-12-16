@@ -29,7 +29,6 @@ NETWORK=mirror-network
 
 VOLUMES=(
     osu-cookies
-    portainer_data
 )
 
 env_value() {
