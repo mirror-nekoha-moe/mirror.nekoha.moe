@@ -66,6 +66,7 @@ if [ "$WRITE_ENVS" = true ]; then
     echo ""
     echo -e "${BLUE}General${NC}"
     DOMAIN=$(ask "Domain" "$(env_value $SERVER_ENV DOMAIN mirror.nekoha.moe)")
+    ADMIN_OSU_UID=$(ask "Your osu! user id, gets admin" "$(env_value $SERVER_ENV ADMIN_OSU_UID)")
 
     echo ""
     echo -e "${BLUE}osu! API${NC}"
@@ -129,6 +130,7 @@ echo ""
 
 if [ "$WRITE_ENVS" = true ]; then
     echo "Domain: $DOMAIN"
+    echo "Admin osu! user id: $ADMIN_OSU_UID"
     echo "osu! API v2 client: $OSU_API_CLIENT_ID"
     echo "osu! API v2 secret: $OSU_API_CLIENT_SECRET"
     echo "Postgres: $PG_USERNAME / $PG_PASSWORD @ $PG_DATABASE"
