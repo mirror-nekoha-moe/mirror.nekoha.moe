@@ -68,7 +68,7 @@ services:
         env_file:
             - ./mirror-server/src/.env
         ports:
-            - "30727:30727"
+            - "127.0.0.1:30727:30727"
             - "127.0.0.1:30728:30728"
         volumes:
             - /run/user/${UID:-1000}/podman/podman.sock:/run/podman/podman.sock:ro
