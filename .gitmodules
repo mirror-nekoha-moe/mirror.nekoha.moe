@@ -1,21 +1,35 @@
 [submodule "beatmap-fetcher"]
 	path = beatmap-fetcher
 	url = https://github.com/mirror-nekoha-moe/beatmap-fetcher.git
+    branch = master
+    ignore = all
 [submodule "cookie-fetcher"]
 	path = cookie-fetcher
 	url = https://github.com/mirror-nekoha-moe/cookie-fetcher.git
+    branch = master
+    ignore = all
 [submodule "mirror-database"]
 	path = mirror-database
 	url = https://github.com/mirror-nekoha-moe/mirror-database.git
+    branch = master
+    ignore = all
 [submodule "mirror-server"]
 	path = mirror-server
 	url = https://github.com/mirror-nekoha-moe/mirror-server.git
+    branch = master
+    ignore = all
 [submodule "mirror-website"]
 	path = mirror-website
 	url = https://github.com/mirror-nekoha-moe/mirror-website.git
+    branch = master
+    ignore = all
 [submodule "mirror-storage"]
 	path = mirror-storage
 	url = https://github.com/mirror-nekoha-moe/mirror-storage.git
+    branch = master
+    ignore = all
 [submodule "puppeteer-base"]
 	path = puppeteer-base
 	url = https://github.com/mirror-nekoha-moe/puppeteer-base.git
+    branch = master
+    ignore = all
