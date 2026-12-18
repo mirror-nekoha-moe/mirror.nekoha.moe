@@ -3,7 +3,7 @@
 # Load .env file (PSQL Credentials)
 export $(grep -v '^#' ../.env | xargs)
 
-BASE_PATH="/home/admin/git/mirror.nekoha.moe/beatmap-fetcher/storage"
+BASE_PATH="$(dirname "$0")/../mirror-storage/storage"
 
 checked_count=0
 no_files=0

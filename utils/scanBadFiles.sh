@@ -5,7 +5,7 @@ set -eo pipefail
 # Load DB credentials
 export $(grep -v '^#' "$(dirname "$0")/../.env" | xargs)
 
-BASE_PATH="/home/admin/git/mirror.nekoha.moe/beatmap-fetcher/storage"
+BASE_PATH="$(dirname "$0")/../mirror-storage/storage"
 
 # 1st param: resume after a specific id
 # remove GROUP BY file_size and set id
