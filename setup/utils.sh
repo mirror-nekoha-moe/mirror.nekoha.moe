@@ -7,7 +7,7 @@ NC='\033[0m'
 ENV_FILES=(
     .env
     mirror-database/.env
-    beatmap-fetcher/src/.env.production
+    mirror-core/src/.env.production
     mirror-server/src/.env
     monitoring/.env
     torrents/.env

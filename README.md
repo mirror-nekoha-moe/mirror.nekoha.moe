@@ -62,7 +62,7 @@ sudo ./deploy.sh prod
 
 ## First start
 
-The first crawl takes a few weeks, and the downloads even longer. Set `TRACK_ALL_MAPS=false` in `beatmap-fetcher/src/.env.production` if you only want ranked, approved and loved maps.
+The first crawl takes a few weeks, and the downloads even longer. Set `TRACK_ALL_MAPS=false` in `mirror-core/src/.env.production` if you only want ranked, approved and loved maps.
 
 ## Backups
 

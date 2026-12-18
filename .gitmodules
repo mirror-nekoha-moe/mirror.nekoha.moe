@@ -1,6 +1,6 @@
-[submodule "beatmap-fetcher"]
-	path = beatmap-fetcher
-	url = https://github.com/mirror-nekoha-moe/beatmap-fetcher.git
+[submodule "mirror-core"]
+	path = mirror-core
+	url = https://github.com/mirror-nekoha-moe/mirror-core.git
     branch = master
     ignore = all
 [submodule "cookie-fetcher"]

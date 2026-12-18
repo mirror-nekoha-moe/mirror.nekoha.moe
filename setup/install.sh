@@ -56,7 +56,7 @@ if [ -n "$EXISTING_ENVS" ]; then
 fi
 
 DATABASE_ENV=mirror-database/.env
-FETCHER_ENV=beatmap-fetcher/src/.env.production
+CORE_ENV=mirror-core/src/.env.production
 SERVER_ENV=mirror-server/src/.env
 MONITORING_ENV=monitoring/.env
 TORRENTS_ENV=torrents/.env
@@ -83,18 +83,18 @@ if [ "$WRITE_ENVS" = true ]; then
     fi
 
     echo ""
-    echo -e "${BLUE}Beatmap fetcher${NC}"
-    TRACK_ALL_MAPS=$(ask "Track graveyard and pending maps (true/false)" "$(env_value $FETCHER_ENV TRACK_ALL_MAPS true)")
-    GRAVEYARD_DAILY_LIMIT=$(ask "Graveyard daily limit" "$(env_value $FETCHER_ENV GRAVEYARD_DAILY_LIMIT 400)")
-    DEBUG_LOGGING=$(ask "Debug logging (true/false)" "$(env_value $FETCHER_ENV DEBUG_LOGGING false)")
+    echo -e "${BLUE}Mirror core${NC}"
+    TRACK_ALL_MAPS=$(ask "Track graveyard and pending maps (true/false)" "$(env_value $CORE_ENV TRACK_ALL_MAPS true)")
+    GRAVEYARD_DAILY_LIMIT=$(ask "Graveyard daily limit" "$(env_value $CORE_ENV GRAVEYARD_DAILY_LIMIT 400)")
+    DEBUG_LOGGING=$(ask "Debug logging (true/false)" "$(env_value $CORE_ENV DEBUG_LOGGING false)")
 
     echo ""
     echo -e "${BLUE}Discord webhooks (empty to skip)${NC}"
-    MIRROR_LOG_WEBHOOK=$(ask "Log webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_WEBHOOK)")
-    MIRROR_LOG_MAPSET=$(ask "Mapset webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_MAPSET)")
-    MIRROR_LOG_STATUS=$(ask "Status webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_STATUS)")
-    MIRROR_LOG_DOWNLOAD=$(ask "Download webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_DOWNLOAD)")
-    MIRROR_LOG_UPLOAD=$(ask "Upload webhook" "$(env_value $FETCHER_ENV MIRROR_LOG_UPLOAD)")
+    MIRROR_LOG_WEBHOOK=$(ask "Log webhook" "$(env_value $CORE_ENV MIRROR_LOG_WEBHOOK)")
+    MIRROR_LOG_MAPSET=$(ask "Mapset webhook" "$(env_value $CORE_ENV MIRROR_LOG_MAPSET)")
+    MIRROR_LOG_STATUS=$(ask "Status webhook" "$(env_value $CORE_ENV MIRROR_LOG_STATUS)")
+    MIRROR_LOG_DOWNLOAD=$(ask "Download webhook" "$(env_value $CORE_ENV MIRROR_LOG_DOWNLOAD)")
+    MIRROR_LOG_UPLOAD=$(ask "Upload webhook" "$(env_value $CORE_ENV MIRROR_LOG_UPLOAD)")
 
     echo ""
     echo -e "${BLUE}Grafana${NC}"

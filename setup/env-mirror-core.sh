@@ -1,4 +1,4 @@
-cat > beatmap-fetcher/src/.env.production << EOF
+cat > mirror-core/src/.env.production << EOF
 OSU_API_CLIENT_ID=$OSU_API_CLIENT_ID
 OSU_API_CLIENT_SECRET=$OSU_API_CLIENT_SECRET
 

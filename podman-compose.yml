@@ -20,15 +20,14 @@ services:
             timeout: 5s
             retries: 5
 
-    # Beatmap Fetcher Service
-    beatmap-fetcher:
+    mirror-core:
         build:
-            context: ./beatmap-fetcher
+            context: ./mirror-core
             dockerfile: Dockerfile
-        container_name: beatmap-fetcher
+        container_name: mirror-core
         restart: always
         env_file:
-            - ./beatmap-fetcher/src/.env.production
+            - ./mirror-core/src/.env.production
         volumes:
             - ./mirror-storage/storage:/app/storage:Z
             - ./mirror-storage/archive:/app/archive:Z
