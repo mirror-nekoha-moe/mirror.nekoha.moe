@@ -1,8 +1,0 @@
-# copy to /etc/logrotate.d/apache2-metrics
-/var/log/apache2-metrics/*.log {
-    daily
-    rotate 1
-    missingok
-    notifempty
-    copytruncate
-}
