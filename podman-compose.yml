@@ -215,7 +215,7 @@ services:
     qbittorrent:
         container_name: qbittorrent
         image: ghcr.io/hotio/qbittorrent
-        restart: unless-stopped
+        restart: always
         network_mode: host
         environment:
             - PUID=1000
