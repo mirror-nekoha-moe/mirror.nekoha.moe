@@ -72,6 +72,8 @@ if [ "$WRITE_ENVS" = true ]; then
     echo -e "${BLUE}osu! API${NC}"
     OSU_API_CLIENT_ID=$(ask_required "API v2 client id" "$(env_value $SERVER_ENV OSU_API_CLIENT_ID)")
     OSU_API_CLIENT_SECRET=$(ask_required "API v2 client secret" "$(env_value $SERVER_ENV OSU_API_CLIENT_SECRET)")
+    OSU_USERNAME=$(ask_required "osu! username for downloads" "$(env_value $CORE_ENV OSU_USERNAME)")
+    OSU_PASSWORD_MD5=$(ask_required "md5 of the osu! password" "$(env_value $CORE_ENV OSU_PASSWORD_MD5)")
 
     echo ""
     echo -e "${BLUE}Database${NC}"
@@ -95,6 +97,7 @@ if [ "$WRITE_ENVS" = true ]; then
     MIRROR_LOG_STATUS=$(ask "Status webhook" "$(env_value $CORE_ENV MIRROR_LOG_STATUS)")
     MIRROR_LOG_DOWNLOAD=$(ask "Download webhook" "$(env_value $CORE_ENV MIRROR_LOG_DOWNLOAD)")
     MIRROR_LOG_UPLOAD=$(ask "Upload webhook" "$(env_value $CORE_ENV MIRROR_LOG_UPLOAD)")
+    MIRROR_LOG_ALERT=$(ask "Alert webhook" "$(env_value $CORE_ENV MIRROR_LOG_ALERT)")
 
     echo ""
     echo -e "${BLUE}Grafana${NC}"
@@ -141,6 +144,7 @@ if [ "$WRITE_ENVS" = true ]; then
     echo "Status webhook: $MIRROR_LOG_STATUS"
     echo "Download webhook: $MIRROR_LOG_DOWNLOAD"
     echo "Upload webhook: $MIRROR_LOG_UPLOAD"
+    echo "Alert webhook: $MIRROR_LOG_ALERT"
     echo "Grafana admin: $GF_ADMIN_USER / $GF_ADMIN_PASSWORD"
     echo "Grafana Postgres user: $GRAFANA_PG_USER / $GRAFANA_PG_PASSWORD"
     echo "qBittorrent: $QBIT_USERNAME / $QBIT_PASSWORD on port $QBIT_PORT"
