@@ -5,7 +5,6 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 ENV_FILES=(
-    .env
     mirror-database/.env
     mirror-core/src/.env.production
     mirror-server/src/.env
