@@ -7,4 +7,3 @@
 /checkFiles.sh
 !*.example
 /logs
-/utils/temp
