@@ -18,6 +18,7 @@ FOLDERS=(
     mirror-database/postgres_data
     mirror-storage/storage
     mirror-storage/archive
+    mirror-storage/collection
     mirror-storage/media-cache
     mirror-storage/backup
     cookie-fetcher/puppeteer_profile
