@@ -75,6 +75,7 @@ services:
             - ./mirror-storage/storage:/app/storage:Z
             - ./mirror-storage/media-cache:/app/media-cache:Z
             - ./mirror-storage/archive:/app/archive:Z
+            - ./mirror-storage/collection:/app/collection:Z
             - ./logs:/app/logs:Z
         networks:
             - mirror-network
