@@ -31,6 +31,7 @@ services:
         volumes:
             - ./mirror-storage/storage:/app/storage:Z
             - ./mirror-storage/archive:/app/archive:Z
+            - ./mirror-storage/collection:/app/collection:Z
             - osu-cookies:/app/src/cookies:Z
         networks:
             - mirror-network
