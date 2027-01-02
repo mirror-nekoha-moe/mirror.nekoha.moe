@@ -4,7 +4,7 @@ Beatmap mirror for osu!, running at https://mirror.nekoha.moe
 
 This repo has everything you need to host it yourself. Each service has its own repo, added here as a submodule.
 
-The API docs are in the [mirror-server](https://github.com/mirror-nekoha-moe/mirror-server) repo. For questions, join the [Discord](https://discord.gg/QNCmZBqwBQ).
+The API docs are [here](https://mirror.nekoha.moe/docs/). For questions, join the [Discord](https://discord.gg/QNCmZBqwBQ).
 
 ## What you need
 
@@ -22,8 +22,6 @@ git clone --recurse-submodules https://github.com/mirror-nekoha-moe/mirror.nekoh
 cd mirror.nekoha.moe
 sudo mkdir -p /var/log/nginx-metrics
 ```
-
-Now you need a browser profile that is logged in to osu!. Put it in `cookie-fetcher/puppeteer_profile`, the [cookie-fetcher](https://github.com/mirror-nekoha-moe/cookie-fetcher) readme shows how it should look.
 
 Then run the setup and answer the questions:
 
